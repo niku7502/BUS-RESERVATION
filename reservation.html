@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Bus Reservation System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f9fff9;
+      color: #1b3d1b;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4caf50;
+      padding: 18px 0;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      height: 70px;
+      margin-right: 15px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    header span {
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+
+    section {
+      margin: 40px auto;
+      width: 90%;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(46,125,50,0.2);
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #c8e6c9;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #a5d6a7;
+      color: #1b3d1b;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f8f1;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #66bb6a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="GB Logo">
+    <span>Green Bus Reservation System</span>
+  </header>
+
+  <section>
+    <h2>Available Buses</h2>
+    <table id="busTable">
+      <thead>
+        <tr>
+          <th>Bus ID</th>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Seats Available</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Rows will be injected by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const buses = [
+      { id: 1, route: "Guwahati → Shillong", departure: "08:00 AM", seats: 40 },
+      { id: 2, route: "Guwahati → Jorhat", departure: "09:30 AM", seats: 35 },
+      { id: 3, route: "Guwahati → Tezpur", departure: "10:00 AM", seats: 30 },
+      { id: 4, route: "Guwahati → Silchar", departure: "11:15 AM", seats: 40 },
+      { id: 5, route: "Guwahati → Dibrugarh", departure: "12:00 PM", seats: 40 },
+      { id: 6, route: "Guwahati → Tinsukia", departure: "01:30 PM", seats: 40 },
+      { id: 7, route: "Guwahati → Nalbari", departure: "02:00 PM", seats: 40 },
+      { id: 8, route: "Guwahati → Kokrajhar", departure: "03:15 PM", seats: 32 },
+      { id: 9, route: "Guwahati → Bongaigaon", departure: "04:00 PM", seats: 36 },
+      { id: 10, route: "Guwahati → Goalpara", departure: "05:30 PM", seats: 40 }
+    ];
+
+    const tableBody = document.querySelector("#busTable tbody");
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      buses.forEach(bus => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${bus.id}</td>
+          <td>${bus.route}</td>
+          <td>${bus.departure}</td>
+          <td>${bus.seats}</td>
+          <td>
+            <!-- ✅ Book button now links to seat-booking.html with bus details -->
+            <a href="Seat_booking.html?id=${bus.id}&route=${encodeURIComponent(bus.route)}&departure=${encodeURIComponent(bus.departure)}&seats=${bus.seats}" class="btn">Book</a>
+            <button class="btn" onclick="cancelSeat(${bus.id})">Cancel</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function cancelSeat(busId) {
+      const bus = buses.find(b => b.id === busId);
+      bus.seats++;
+      alert(`Booking cancelled on Bus ${bus.id} (${bus.route}). Seats available: ${bus.seats}`);
+      renderTable();
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>

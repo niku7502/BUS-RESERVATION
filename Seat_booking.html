@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Bus - Seat Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f9fff9;
+      color: #1b3d1b;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #4caf50;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    nav .logo img {
+      height: 60px;
+      margin-right: 10px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    nav .logo span {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #c8e6c9;
+    }
+
+    /* Seat Layout */
+    .seat-container {
+      display: grid;
+      grid-template-columns: repeat(4, 60px);
+      gap: 15px;
+      justify-content: center;
+      margin: 40px auto;
+      width: fit-content;
+    }
+
+    .seat {
+      width: 60px;
+      height: 60px;
+      background-color: #e0f2f1; /* available seat color */
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      border: 1px solid #4caf50;
+    }
+
+    .seat:hover {
+      background-color: #a5d6a7; /* hover color */
+    }
+
+    .seat.booked {
+      background-color: #2e7d32; /* booked seat color */
+      color: white;
+      cursor: not-allowed;
+      border: 1px solid #1b3d1b;
+    }
+
+    .info {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #2e7d32;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="GB Logo">
+      <!-- Dynamic route + departure will appear here -->
+      <span id="routeTitle">Green Bus</span>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Seat Booking Section -->
+  <section style="text-align:center; padding:40px;">
+    <h2>Select Your Seat</h2>
+    <p>Click on a seat to book it.</p>
+
+    <div class="seat-container" id="seatContainer">
+      <!-- Seats will be generated here -->
+    </div>
+
+    <div class="info" id="infoText">No seat selected yet.</div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Green Bus. All rights reserved.
+  </footer>
+
+  <script>
+  const seatContainer = document.getElementById("seatContainer");
+  const infoText = document.getElementById("infoText");
+
+  // ✅ Read bus details from URL
+  const params = new URLSearchParams(window.location.search);
+  const busId = params.get("id");
+  const route = params.get("route");
+  const departure = params.get("departure");
+
+  if (route && departure) {
+    document.getElementById("routeTitle").textContent = `Bus ${busId} | ${route} | Departure: ${departure}`;
+  }
+
+  // Generate 40 seats
+  for (let i = 1; i <= 40; i++) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.textContent = i;
+    seat.addEventListener("click", () => bookSeat(seat, i));
+    seatContainer.appendChild(seat);
+  }
+
+  function bookSeat(seatElement, seatNumber) {
+    if (seatElement.classList.contains("booked")) {
+      alert(`Seat ${seatNumber} is already booked.`);
+      return;
+    }
+    seatElement.classList.add("booked");
+    infoText.textContent = `You booked seat number ${seatNumber}.`;
+    alert(`Seat ${seatNumber} booked successfully!`);
+  }
+</script>
+
+</body>
+</html>
